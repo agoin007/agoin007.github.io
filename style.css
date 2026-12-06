@@ -1,0 +1,125 @@
+/* Parts 1–4 and 7: Basic styling, responsive layout, and accessibility. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #263447;
+  background: #f7f9fc;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: auto;
+  padding: 18px;
+}
+
+section { margin-bottom: 40px; }
+h1 { font-size: 36px; }
+h2 { font-size: 27px; color: #173b65; }
+h3 { font-size: 20px; }
+
+/* Parts 2–4: Navigation, mobile menu, and keyboard focus. */
+header { background: #173b65; border-bottom: 2px solid #0f2b4a; }
+.header-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.site-name { font-size: 20px; font-weight: bold; color: #fff; margin: 0 auto 0 0; }
+nav { display: none; flex-direction: column; width: 100%; gap: 5px; order: 4; }
+nav.open { display: flex; }
+nav a { color: #fff; text-decoration: none; padding: 10px; border-radius: 4px; }
+nav a:hover { background: #2b527c; }
+
+button, .button-link {
+  padding: 10px 16px;
+  min-height: 44px;
+  border: 1px solid #14528e;
+  border-radius: 5px;
+  background: #145c9e;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.button-link { display: inline-block; text-decoration: none; }
+button:hover, .button-link:hover { background: #0f457a; }
+#menuButton, #themeButton { background: #254f7a; border-color: #8caecb; }
+#menuButton:hover, #themeButton:hover { background: #35648e; }
+
+.skip-link { position: absolute; top: -60px; left: 10px; background: #fff; color: #173b65; padding: 10px; z-index: 10; }
+.skip-link:focus { top: 10px; }
+:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+
+/* Parts 2 and 7: Hero, about section, and project cards. */
+.hero { background: #e6f0fa; padding: 45px 0; border-bottom: 1px solid #d3e0ed; }
+.hero h1 { margin-bottom: 10px; color: #173b65; }
+.hero p { max-width: 650px; font-size: 18px; }
+.about-layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+img { max-width: 100%; height: auto; }
+.about-layout img { width: 100%; max-width: 350px; border: 1px solid #d1dce8; border-radius: 7px; }
+.projects-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.card { background: #fff; border: 1px solid #d2dce7; border-radius: 8px; padding: 16px; box-shadow: 0 3px 9px rgba(0,0,0,0.07); }
+.card img { width: 100%; border-radius: 4px; }
+.card h3 { color: #173b65; margin-bottom: 6px; }
+
+/* Part 5: Responsive table and accessible contact form. */
+.table-box { overflow-x: auto; }
+table { width: 100%; min-width: 540px; border-collapse: collapse; background: #fff; }
+caption { text-align: left; padding-bottom: 10px; }
+th, td { border: 1px solid #b2c2d2; padding: 12px; text-align: left; }
+th { background: #dce9f5; }
+tbody tr:nth-child(even) { background: #f2f6fa; }
+
+form { max-width: 700px; background: #fff; border: 1px solid #d2dce7; border-radius: 8px; padding: 20px; }
+form > label { display: block; margin-top: 12px; font-weight: bold; }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 15px;
+  border: 1px solid #8b9cad;
+  border-radius: 5px;
+  background: #fff;
+  color: #263447;
+  font: inherit;
+}
+fieldset { border: 1px solid #b2c2d2; border-radius: 5px; padding: 12px; margin: 14px 0; }
+fieldset label { display: block; padding: 6px 0; }
+.check-label { margin: 12px 0; }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+button[type="reset"] { background: #e6edf5; color: #173b65; border-color: #a9bacb; }
+button[type="reset"]:hover { background: #d4e0ed; }
+#feedback { min-height: 1.5em; }
+.error { color: #9b0000; }
+.success { color: #006000; }
+footer { border-top: 1px solid #c6d4e2; background: #e6edf5; text-align: center; }
+
+/* Part 3: Mobile-first enhancements for tablets and desktops. */
+@media (min-width: 768px) {
+  #menuButton { display: none; }
+  nav { display: flex; flex-direction: row; width: auto; order: 0; flex: 1; justify-content: center; gap: 5px; }
+  .about-layout { grid-template-columns: 1fr 1fr; align-items: start; }
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Part 6: Dark mode controlled by the JavaScript button. */
+body.dark-mode { background: #202936; color: #eef2f6; }
+.dark-mode header { background: #14283e; border-color: #0d1e30; }
+.dark-mode h2, .dark-mode .hero h1, .dark-mode .card h3 { color: #b4d8ff; }
+.dark-mode .hero { background: #293d53; border-color: #45617c; }
+.dark-mode nav a { color: #fff; }
+.dark-mode .card, .dark-mode form, .dark-mode table { background: #2c3848; color: #eef2f6; }
+.dark-mode .card, .dark-mode form, .dark-mode fieldset, .dark-mode th, .dark-mode td { border-color: #667b90; }
+.dark-mode th { background: #37536e; }
+.dark-mode tbody tr:nth-child(even) { background: #344659; }
+.dark-mode input:not([type="radio"]):not([type="checkbox"]),
+.dark-mode select, .dark-mode textarea { background: #243242; color: #fff; border-color: #8ba0b4; }
+.dark-mode button[type="reset"] { background: #364c63; color: #fff; border-color: #9fb5c8; }
+.dark-mode button[type="reset"]:hover { background: #46617d; }
+.dark-mode footer { background: #29394b; border-color: #536a80; }
+.dark-mode .error { color: #ffb9b9; }
+.dark-mode .success { color: #adf5ad; }
+.dark-mode :focus-visible { outline-color: #ffdf73; }
